@@ -104,10 +104,6 @@ inventory-snapshot:
   max-active-per-player: 3
   gui-title: "<dark_aqua>Инвентарь <player></dark_aqua>"
 
-metrics:
-  enabled: true
-  bstats-id: 33354
-
 updates:
   enabled: true
   modrinth-project-id: ""

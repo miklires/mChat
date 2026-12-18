@@ -13,7 +13,6 @@
   </p>
 
   <p>
-    <a href="https://bstats.org/plugin/bukkit/mChat/33354"><img alt="bStats" src="https://img.shields.io/badge/bStats-33354-2F9BE6?style=for-the-badge"></a>
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-5382A1?style=for-the-badge">
   </p>
 </div>
@@ -42,8 +41,6 @@
 
 The JAR is written to `build/libs/mChat-1.0.2.jar`.
 
-## Telemetry and updates
+## Privacy
 
-mChat uses [bStats plugin ID 33354](https://bstats.org/plugin/bukkit/mChat/33354) for anonymous usage statistics. Disable it with `metrics.enabled: false`.
-
-Licensed under the MIT License.
+The plugin does not send usage telemetry to external services.

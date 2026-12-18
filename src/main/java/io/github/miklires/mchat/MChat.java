@@ -1,7 +1,6 @@
 package io.github.miklires.mchat;
 
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bstats.bukkit.Metrics;
 import io.github.miklires.mchat.chat.AntiSpamManager;
 import io.github.miklires.mchat.chat.ChatListener;
 import io.github.miklires.mchat.chat.MessageRouter;
@@ -72,10 +71,6 @@ public class MChat extends JavaPlugin {
         colorProvider = new io.github.miklires.mchat.color.ColorProvider(this);
         colorProvider.tryHook();
 
-        if (getConfig().getBoolean("metrics.enabled", true)) {
-            int bstatsId = Math.max(0, getConfig().getInt("metrics.bstats-id", 33354));
-            if (bstatsId > 0) new Metrics(this, bstatsId);
-        }
 
         registerCommand("msg", "Send a private message", List.of("m", "tell", "w", "whisper"),
                 new PaperCommandAdapter("msg", new MsgCommand(this)));
