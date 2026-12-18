@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-18
+
+- Build against the stable Paper 26.3 API.
+- Resolve mention sounds through the registry while retaining legacy Bukkit sound names.
+
 ## 1.0.1 - 2026-10-10
 
 - Added Minecraft 26.3 compatibility and verified the clean build and automated test suite against Paper API 26.3.

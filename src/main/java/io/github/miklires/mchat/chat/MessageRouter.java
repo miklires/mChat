@@ -2,6 +2,8 @@ package io.github.miklires.mchat.chat;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import io.github.miklires.mchat.MChat;
@@ -144,12 +146,19 @@ public class MessageRouter {
 
     private void playMentionSounds(List<Player> mentioned) {
         if (mentioned.isEmpty()) return;
-        Sound sound;
-        try {
-            sound = Sound.valueOf(plugin.getConfigManager().getMentionSound());
-        } catch (IllegalArgumentException e) {
-            return;
+        String configured = plugin.getConfigManager().getMentionSound();
+        NamespacedKey key = configured == null ? null : NamespacedKey.fromString(configured.trim());
+        Sound sound = key == null ? null : Registry.SOUND_EVENT.get(key);
+        if (sound == null && configured != null) {
+            // Derive legacy constants from real registry paths instead of guessing where dots belong.
+            var legacyName = configured.trim();
+            sound = Registry.SOUND_EVENT.keyStream()
+                    .filter(candidate -> candidate.getNamespace().equals(NamespacedKey.MINECRAFT))
+                    .filter(candidate -> SoundNames.legacyName(candidate.getKey()).equals(legacyName))
+                    .map(Registry.SOUND_EVENT::get)
+                    .findFirst().orElse(null);
         }
+        if (sound == null) return;
         float volume = plugin.getConfigManager().getMentionSoundVolume();
         float pitch = plugin.getConfigManager().getMentionSoundPitch();
         for (Player p : mentioned) {

@@ -69,7 +69,7 @@ mention:
   symbol: "@"
   highlight: "<aqua><b>"
   highlight-end: "</b></aqua>"
-  sound: "BLOCK_NOTE_BLOCK_PLING"
+  sound: "minecraft:block.note_block.pling"
   sound-volume: 0.5
   sound-pitch: 1.5
 

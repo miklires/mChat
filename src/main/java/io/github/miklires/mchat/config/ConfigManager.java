@@ -61,7 +61,7 @@ public class ConfigManager {
     public String getMentionSymbol() { return cfg().getString("mention.symbol", "@"); }
     public String getMentionHighlight() { return cfg().getString("mention.highlight"); }
     public String getMentionHighlightEnd() { return cfg().getString("mention.highlight-end"); }
-    public String getMentionSound() { return cfg().getString("mention.sound", "BLOCK_NOTE_BLOCK_PLING"); }
+    public String getMentionSound() { return cfg().getString("mention.sound", "minecraft:block.note_block.pling"); }
     public float getMentionSoundVolume() { return (float) cfg().getDouble("mention.sound-volume", 0.5); }
     public float getMentionSoundPitch() { return (float) cfg().getDouble("mention.sound-pitch", 1.5); }
 
